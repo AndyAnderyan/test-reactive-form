@@ -1,0 +1,39 @@
+<div [formGroup]="parentForm">
+  <div formArrayName="hobbies">
+    <label>Хобі (Мінімум 1):</label>
+
+    @if (hobbiesArray.invalid && (hobbiesArray.dirty || hobbiesArray.touched)) {
+      <mat-error style="margin: 0.4rem">
+        Потрібно додати хоча б одне хобі.
+      </mat-error>
+    }
+
+    @for (hobbyControl of hobbiesArray.controls; track i; let i = $index) {
+      <div [formGroupName]="i" class="hobby-group">
+        <mat-form-field appearance="outline" class="hobby-field">
+          <mat-label>Назва хобі</mat-label>
+          <input matInput formControlName="name" required />
+          @if (hobbyControl.get('name')?.hasError('required') && hobbyControl.get('name')?.touched) {
+            <mat-error>Назва обов'язкова.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="hobby-field">
+          <mat-label>Тривалість (напр. '6 month')</mat-label>
+          <input matInput formControlName="duration" required />
+          @if (hobbyControl.get('duration')?.hasError('required') && hobbyControl.get('duration')?.touched) {
+            <mat-error>Тривалість обов'язкова.</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-icon-button type="button" color="warn" (click)="removeHobby(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    }
+
+    <button mat-flat-button type="button" color="primary" (click)="addHobby()">
+      <mat-icon>add</mat-icon> Додати Хобі
+    </button>
+  </div>
+</div>

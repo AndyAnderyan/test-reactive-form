@@ -1,0 +1,96 @@
+<mat-card class="fe-form-card">
+  <mat-card-title style="margin-bottom: .5rem">Форма Frontend</mat-card-title>
+  <mat-card-content>
+    <form [formGroup]="engineerForm" (ngSubmit)="onSubmit()">
+
+      <div class="row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ім'я</mat-label>
+          <input matInput formControlName="firstName" required />
+          @if (firstNameControl.hasError('required') && firstNameControl.touched) {
+            <mat-error>Ім'я обов'язкове.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Прізвище</mat-label>
+          <input matInput formControlName="lastName" required />
+          @if (lastNameControl.hasError('required') && lastNameControl.touched) {
+            <mat-error>Прізвище обов'язкове.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Дата народження</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" required />
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        @if (dateOfBirthControl.hasError('required') && dateOfBirthControl.touched) {
+          <mat-error>Дата народження обов'язкова.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" required />
+        <mat-icon matSuffix>email</mat-icon>
+
+        @if (emailControl.pending) {
+          <mat-progress-spinner matSuffix mode="indeterminate" diameter="20"></mat-progress-spinner>
+        }
+
+        @if (emailControl.hasError('required') && emailControl.touched) {
+          <mat-error>Email обов'язковий.</mat-error>
+        } @else if (emailControl.hasError('email') && emailControl.touched) {
+          <mat-error>Введіть коректний email.</mat-error>
+        } @else if (emailControl.hasError('emailExists')) {
+          <mat-error>Цей email вже **існує**.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>FE Технологія</mat-label>
+          <mat-select formControlName="framework" required>
+            @for (tech of frameworkOptions; track tech) {
+              <mat-option [value]="tech">{{ tech | titlecase }}</mat-option>
+            }
+          </mat-select>
+          @if (frameworkControl.hasError('required') && frameworkControl.touched) {
+            <mat-error>Виберіть технологію.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Версія</mat-label>
+          <mat-select formControlName="frameworkVersion" required [disabled]="!frameworkControl.value">
+            @for (version of frameworkVersionOptions; track version) {
+              <mat-option [value]="version">{{ version }}</mat-option>
+            }
+          </mat-select>
+          @if (frameworkVersionControl.hasError('required') && frameworkVersionControl.touched) {
+            <mat-error>Виберіть версію.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <app-hobby-input [parentForm]="engineerForm" class="full-width"></app-hobby-input>
+
+      <div class="submit-button-container">
+        <button mat-raised-button color="accent" type="submit" [disabled]="engineerForm.invalid">
+          Відправити
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+@if (submissionResult) {
+  <mat-card class="result-card">
+    <mat-card-title>Результат відправки (Імітація)</mat-card-title>
+    <mat-card-content>
+      <pre>{{ submissionResult | json }}</pre>
+    </mat-card-content>
+  </mat-card>
+}

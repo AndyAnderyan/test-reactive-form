@@ -1,0 +1,15 @@
+.hobby-group {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  margin: .5rem 0;
+}
+.hobby-field {
+  flex-grow: 1;
+}
+.hobby-group button {
+  margin-top: .5rem;
+  align-self: start;
+  flex-shrink: 0;
+}
